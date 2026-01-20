@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalorienrechner & Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Dein Kalorienrechner & Tracker</h1>
+  </header>
+
+  <main>
+    <!-- Profil & Kalorienbedarf -->
+    <section id="profile">
+      <h2>Profil & Kalorienbedarf</h2>
+      <form id="profile-form">
+        <label>Geschlecht:
+          <select id="gender">
+            <option value="male">Männlich</option>
+            <option value="female">Weiblich</option>
+          </select>
+        </label>
+        <label>Alter (Jahre):
+          <input type="number" id="age" min="10" max="100" required>
+        </label>
+        <label>Größe (cm):
+          <input type="number" id="height" min="120" max="230" required>
+        </label>
+        <label>Gewicht (kg):
+          <input type="number" id="weight" min="30" max="250" step="0.1" required>
+        </label>
+        <label>Aktivitätslevel:
+          <select id="activity">
+            <option value="1.2">Sitzend</option>
+            <option value="1.375">Leicht aktiv</option>
+            <option value="1.55">Mäßig aktiv</option>
+            <option value="1.725">Sehr aktiv</option>
+            <option value="1.9">Extrem aktiv</option>
+          </select>
+        </label>
+        <label>Körperfett (%) (optional):
+          <input type="number" id="bodyfat" min="3" max="60" step="0.1">
+        </label>
+
+        <h3>Ziel</h3>
+        <label>Zieltyp:
+          <select id="goal-type">
+            <option value="maintain">Gewicht halten</option>
+            <option value="lose">Abnehmen</option>
+            <option value="gain">Zunehmen</option>
+          </select>
+        </label>
+        <label>Zielgewicht (kg):
+          <input type="number" id="target-weight" min="30" max="250" step="0.1">
+        </label>
+        <label>Zeitraum (Wochen):
+          <input type="number" id="target-weeks" min="1" max="52">
+        </label>
+
+        <button type="submit">Kalorienbedarf berechnen & speichern</button>
+      </form>
+
+      <div id="results">
+        <p><strong>Grundumsatz (BMR):</strong> <span id="bmr-output">–</span> kcal</p>
+        <p><strong>Gesamtumsatz (TDEE):</strong> <span id="tdee-output">–</span> kcal</p>
+        <p><strong>Empfohlenes Kalorienziel:</strong> <span id="calorie-target-output">–</span> kcal</p>
+      </div>
+    </section>
+
+    <!-- Tracking -->
+    <section id="tracking">
+      <h2>Kalorien & Gewicht tracken</h2>
+      <form id="entry-form">
+        <label>Datum:
+          <input type="date" id="entry-date" required>
+        </label>
+        <label>Kalorien (heute):
+          <input type="number" id="entry-calories" min="0" required>
+        </label>
+        <label>Gewicht (heute, kg):
+          <input type="number" id="entry-weight" min="30" max="250" step="0.1">
+        </label>
+        <button type="submit">Eintrag speichern</button>
+      </form>
+
+      <table id="entries-table">
+        <thead>
+          <tr>
+            <th>Datum</th>
+            <th>Kalorien</th>
+            <th>Diff. zum Ziel</th>
+            <th>Gewicht</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
